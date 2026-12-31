@@ -110,6 +110,7 @@ jobs:
           gh release upload "$tag" dist/* -R "$GITHUB_REPOSITORY" --clobber
 
   npm:
+    if: github.repository == 'bbcvc/tla-rs'
     needs: [version, build]
     runs-on: ubuntu-latest
     permissions:
@@ -149,6 +150,7 @@ jobs:
           done
 
   crates:
+    if: github.repository == 'bbcvc/tla-rs'
     needs: [version, build]
     runs-on: ubuntu-latest
     steps:
