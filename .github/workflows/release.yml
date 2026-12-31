@@ -45,8 +45,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: aarch64-apple-darwin, npm: darwin-arm64, os: macos-latest }
-          - { target: x86_64-apple-darwin, npm: darwin-x64, os: macos-latest }
+          - { target: aarch64-apple-darwin, npm: darwin-arm64, os: macos-15-intel }
+          - { target: x86_64-apple-darwin, npm: darwin-x64, os: macos-15-intel }
           - { target: x86_64-unknown-linux-gnu, npm: linux-x64, os: ubuntu-22.04 }
           - { target: aarch64-unknown-linux-gnu, npm: linux-arm64, os: ubuntu-22.04-arm }
           - { target: x86_64-pc-windows-msvc, npm: win32-x64, os: windows-latest }
@@ -63,7 +63,7 @@ jobs:
           key: ${{ matrix.target }}
       - run: cargo build --release --locked -p tla-tools --target ${{ matrix.target }}
       - name: Smoke test
-        if: matrix.target != 'x86_64-apple-darwin'
+        if: matrix.target != 'aarch64-apple-darwin'
         shell: bash
         working-directory: crates/tla-tools/tests/golden
         run: |
